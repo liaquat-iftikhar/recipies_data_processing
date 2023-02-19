@@ -29,11 +29,14 @@ class SparkSessionBuilder:
         return conf
 
     def __set_hadoop_config(self):
-        configs = self.__config.items(Constants.HADOOP_CONFIG)
-        hadoop_config = self.__spark_session.sparkContext._jsc.hadoopConfiguration()
 
-        for key, value in configs:
-            hadoop_config.set(key, value)
+        if Constants.HADOOP_CONFIG in self.__config.sections():
+
+            configs = self.__config.items(Constants.HADOOP_CONFIG)
+            hadoop_config = self.__spark_session.sparkContext._jsc.hadoopConfiguration()
+
+            for key, value in configs:
+                hadoop_config.set(key, value)
 
     def build(self):
 

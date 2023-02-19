@@ -3,6 +3,7 @@ import logging.config
 
 from common.spark_session_builder import SparkSessionBuilder
 from extract.data_extractor import DataExtractor
+from load.recipes_writer import RecipesWriter
 
 
 class RecipePipeline:
@@ -23,6 +24,8 @@ class RecipePipeline:
         spark_session = SparkSessionBuilder(self._app_conf_path).build()
 
         recipes = DataExtractor.extract(spark_session, self._recipe_schema)
+
+        RecipesWriter(spark_session, recipes).load()
 
 
 if __name__ == '__main__':

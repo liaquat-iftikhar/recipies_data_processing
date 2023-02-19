@@ -31,3 +31,10 @@ class RecipesExtractionException(RecipeException):
     def __init__(self, exception):
         message = "Error occurred while extracting the recipes."
         super().__init__(message, exception)
+
+
+class RecipesWriterException(RecipeException):
+
+    def __init__(self, path, exception):
+        message = f"Error occurred while writing the data to '{path}'."
+        super().__init__(message, exception)
