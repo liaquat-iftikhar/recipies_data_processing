@@ -3,6 +3,9 @@ import logging
 import pyspark.sql.types as st
 
 from abc import ABC, abstractmethod
+
+from pyspark.sql.functions import col, lower
+
 from common.constants import Constants
 from common.recipe_exception import RecipesExtractionException
 from common.utils import Utils
@@ -41,9 +44,12 @@ class ExtractRecipes(ABC):
             schema = self._read_schema()
             logging.debug(f"Schema of the recipe is {schema}]")
 
-            recipes = self._spark_session.read.schema(schema).json(source_files)
+            recipes = self._spark_session\
+                .read\
+                .schema(schema)\
+                .json(source_files)\
+                .filter(lower(col(Constants.COLUM_INGREDIENTS)).contains(Constants.BEEF))
 
-            logging.info(f"Recipes extraction completed.")
             logging.debug(f"Total number of recipes are {recipes.count()}.")
 
             return recipes

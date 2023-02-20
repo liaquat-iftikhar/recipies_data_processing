@@ -5,6 +5,7 @@ from common.constants import Constants
 from common.spark_session_builder import SparkSessionBuilder
 from extract.data_extractor import DataExtractor
 from load.dataframe_writer import DataFrameWriter
+from transform.average_cooking_time import AverageCookingTime
 from validation.recipe_data_validation import RecipeDataValidation
 
 
@@ -34,14 +35,29 @@ class RecipePipeline:
 
     def start(self):
 
-        logging.info("Starting the Recipe Pipeline.")
+        logging.info("Starting the recipe pipeline.")
 
+        logging.info("Extracting the data from source.")
         recipes = DataExtractor.extract(self.__spark_session, self._recipe_schema)
+        logging.info("Data extraction completed successfully.")
 
+        logging.info("Validating the extracted data.")
         valid_recipes, invalid_recipes = RecipeDataValidation.validate(recipes)
+        logging.info("Data validation completed successfully.")
 
-        DataFrameWriter(valid_recipes, **(self.__get_success_sink_configuration())).write()
+        logging.info("Calculating the average cooking time and it's respective difficulty.")
+        recipes_average_cooking_time = AverageCookingTime(valid_recipes).calculate()
+        logging.info("Average cooking time and difficulty calculation completed successfully.")
+
+        logging.info("Writing the average cooking time and it's difficulty to configured location.")
+        DataFrameWriter(recipes_average_cooking_time, **(self.__get_success_sink_configuration())).write()
+        logging.info("Successfully wrote the average cooking time and it's difficulty to configured location.")
+
+        logging.info("Writing the records which didn't pass the validation checks to configured location.")
         DataFrameWriter(invalid_recipes, **(self.__get_failure_sink_configuration())).write()
+        logging.info("Successfully wrote the records which didn't pass the validation checks to configured location.")
+
+        logging.info("Recipe pipeline completed successfully.")
 
 
 if __name__ == '__main__':

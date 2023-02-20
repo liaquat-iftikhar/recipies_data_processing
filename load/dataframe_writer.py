@@ -30,7 +30,12 @@ class DataFrameWriter:
 
         try:
 
-            self.__data.write.format(self.__file_format).mode(self.__mode).save(self.__path)
+            self.__data\
+                .write\
+                .option("header", "true")\
+                .format(self.__file_format)\
+                .mode(self.__mode)\
+                .save(self.__path)
 
         except Exception as e:
 

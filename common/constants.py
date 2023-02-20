@@ -21,6 +21,10 @@ class Constants:
 
     COLUM_COOK_TIME = "cookTime"
     COLUM_PREP_TIME = "prepTime"
+    COLUM_INGREDIENTS = "ingredients"
+    COLUM_DIFFICULTY = "difficulty"
+    COLUM_AVG_TOTAL_COOKING_TIME = "avg_total_cooking_time"
+    COLUM_TOTAL_COOKING_TIME = "total_cooking_time"
     COLUM_RECORD_INVALIDATION_REASON = "recordInvalidationReason"
 
     MONTHS_IN_YEAR = 12
@@ -33,3 +37,9 @@ class Constants:
     S3 = "s3"
     S3_CONTENTS = "Contents"
     S3_KEY = "Key"
+
+    BEEF = "beef"
+
+    LEVEL_EASY = "easy"
+    LEVEL_MEDIUM = "medium"
+    LEVEL_HARD = "hard"

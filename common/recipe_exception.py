@@ -59,3 +59,10 @@ class DataValidationException(RecipeException):
     def __init__(self, exception):
         message = f"Error occurred while validating the data."
         super().__init__(message, exception)
+
+
+class AverageCookingTimeCalculationException(RecipeException):
+
+    def __init__(self, exception):
+        message = f"Error occurred while calculating the average cooking time and it's difficulty."
+        super().__init__(message, exception)
