@@ -1,11 +1,11 @@
 import json
 import logging
-import os
 import pyspark.sql.types as st
 
 from abc import ABC, abstractmethod
 from common.constants import Constants
 from common.recipe_exception import RecipesExtractionException
+from common.utils import Utils
 
 
 class ExtractRecipes(ABC):
@@ -13,6 +13,7 @@ class ExtractRecipes(ABC):
     def __init__(self, spark_session, schema_path):
         self._spark_session = spark_session
         self._source_path = self._spark_session.sparkContext.getConf().get(Constants.SOURCE_PATH)
+        self._source_file_extension = self._spark_session.sparkContext.getConf().get(Constants.SOURCE_FILE_EXTENSION)
         self._schema_path = schema_path
 
         logging.debug(f"Source path from config is '{self._source_path}'.")
@@ -20,7 +21,7 @@ class ExtractRecipes(ABC):
 
     def _read_schema(self):
 
-        schema_path = os.path.abspath(self._schema_path) if not os.path.isabs(self._schema_path) else self._schema_path
+        schema_path = Utils.get_absolute_path(self._schema_path)
 
         with open(schema_path, 'r') as schema_file:
             schema_dict = json.load(schema_file)

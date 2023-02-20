@@ -19,6 +19,13 @@ class PathNotFoundException(RecipeException):
         super().__init__(message, None)
 
 
+class SourceFileNotFoundException(RecipeException):
+
+    def __init__(self, file_path, file_extension):
+        message = f"Unable to find the source file at '{file_path}' with extension '{file_extension}'"
+        super().__init__(message, None)
+
+
 class MissingConfigurations(RecipeException):
 
     def __init__(self, missing_configs):
@@ -37,4 +44,18 @@ class RecipesWriterException(RecipeException):
 
     def __init__(self, path, exception):
         message = f"Error occurred while writing the data to '{path}'."
+        super().__init__(message, exception)
+
+
+class ISODurationParserException(RecipeException):
+
+    def __init__(self, duration, exception):
+        message = f"Error occurred while parsing iso duration '{duration}'."
+        super().__init__(message, exception)
+
+
+class DataValidationException(RecipeException):
+
+    def __init__(self, exception):
+        message = f"Error occurred while validating the data."
         super().__init__(message, exception)

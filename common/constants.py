@@ -3,11 +3,33 @@ class Constants:
     SPARK_CONFIG = "spark_config"
     SOURCE_CONFIG = "source_config"
     HADOOP_CONFIG = "hadoop_config"
-    SINK_CONFIG = "sink_config"
+    SUCCESS_SINK_CONFIG = "success_sink_config"
+    FAILURE_SINK_CONFIG = "failure_sink_config"
 
-    REQUIRED_CONFIGS = set([SPARK_CONFIG, SOURCE_CONFIG, SINK_CONFIG])
+    REQUIRED_CONFIGS = set([SPARK_CONFIG, SOURCE_CONFIG, SUCCESS_SINK_CONFIG, FAILURE_SINK_CONFIG])
 
     SOURCE_PATH = "source.path"
-    SINK_PATH = "sink.path"
-    SINK_FILE_FORMAT = "sink.file.format"
-    SINK_WRITE_MODE = "sink.write.mode"
+    SOURCE_FILE_EXTENSION = "source.file.extension"
+
+    SUCCESS_SINK_PATH = "success.sink.path"
+    SUCCESS_SINK_FILE_FORMAT = "success.sink.file.format"
+    SUCCESS_SINK_WRITE_MODE = "success.sink.write.mode"
+
+    FAILURE_SINK_PATH = "failure.sink.path"
+    FAILURE_SINK_FILE_FORMAT = "failure.sink.file.format"
+    FAILURE_SINK_WRITE_MODE = "failure.sink.write.mode"
+
+    COLUM_COOK_TIME = "cookTime"
+    COLUM_PREP_TIME = "prepTime"
+    COLUM_RECORD_INVALIDATION_REASON = "recordInvalidationReason"
+
+    MONTHS_IN_YEAR = 12
+    DAYS_IN_YEAR = 365
+    DAYS_IN_WEEK = 7
+    HOURS_IN_DAY = 24
+    MINUTES_IN_HOUR = 60
+    SECONDS_IN_MINUTES = 60
+
+    S3 = "s3"
+    S3_CONTENTS = "Contents"
+    S3_KEY = "Key"

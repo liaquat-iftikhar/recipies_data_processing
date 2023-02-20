@@ -49,6 +49,8 @@ class SparkSessionBuilder:
             self.__spark_session = SparkSession.builder.config(conf=conf).getOrCreate()
             self.__set_hadoop_config()
 
+            self.__spark_session.sparkContext.setLogLevel("ERROR")
+
             return self.__spark_session
 
         except Exception as e:

@@ -12,7 +12,7 @@ class DataExtractor:
 
         path = spark_session.sparkContext.getConf().get(Constants.SOURCE_PATH)
 
-        if path.startswith("s3://"):
+        if path.startswith(Constants.S3):
             logging.info("Extracting the recipes data from S3...")
             recipes = ExtractRecipesFromS3(spark_session, schema_path).extract()
         else:
