@@ -10,7 +10,7 @@ from common.recipes_udf import RecipesUDF
 class RecipeDataValidation:
 
     @staticmethod
-    def validate_ios_duration_column(recipes, column_name):
+    def validate_iso_duration_column(recipes, column_name):
 
         valid_records = recipes.filter(
             (col(column_name).isNotNull())
@@ -37,14 +37,14 @@ class RecipeDataValidation:
             logging.debug(f"Validating '{Constants.COLUM_COOK_TIME}' column.")
 
             cook_time_valid_recipes, cook_time_invalid_recipes = RecipeDataValidation \
-                .validate_ios_duration_column(recipes, Constants.COLUM_COOK_TIME)
+                .validate_iso_duration_column(recipes, Constants.COLUM_COOK_TIME)
 
             logging.debug(f"Validation of '{Constants.COLUM_COOK_TIME}' column completed.")
 
             logging.debug(f"Validating '{Constants.COLUM_PREP_TIME}' column.")
 
             prep_time_valid_recipes, prep_time_invalid_recipes = RecipeDataValidation \
-                .validate_ios_duration_column(cook_time_valid_recipes, Constants.COLUM_PREP_TIME)
+                .validate_iso_duration_column(cook_time_valid_recipes, Constants.COLUM_PREP_TIME)
 
             logging.debug(f"Validation of '{Constants.COLUM_PREP_TIME}' column completed.")
 
