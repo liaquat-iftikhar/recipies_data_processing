@@ -8,8 +8,16 @@ from common.utils import Utils
 
 
 class UtilsTest(unittest.TestCase):
+    """
+    Class is responsible for testing Utils.
+    """
 
     def test_iso_duration_to_minutes(self):
+        """
+        This function will test the iso_duration_to_minutes function. It'll try to pass valid and invalid ISO durations
+        to the function if it behaves expectedly then the test will pass otherwise it'll fail.
+        """
+
         self.assertRaises(ISODurationParserException, Utils.iso_duration_to_minutes, None)
         self.assertRaises(ISODurationParserException, Utils.iso_duration_to_minutes, "PT")
         self.assertRaises(ISODurationParserException, Utils.iso_duration_to_minutes, "")
@@ -21,6 +29,11 @@ class UtilsTest(unittest.TestCase):
         self.assertEqual(Utils.iso_duration_to_minutes("PT01H120M"), 180)
 
     def test_get_absolute_path(self):
+        """
+        The test will pass if the absolute path is returned is same in case of relative and absolute path otherwise
+        it'll fail.
+        """
+
         current_file_relative_path = os.path.basename(__file__)
         current_file_absolute_path = os.path.abspath(current_file_relative_path)
 
@@ -28,6 +41,11 @@ class UtilsTest(unittest.TestCase):
         self.assertEqual(Utils.get_absolute_path(current_file_absolute_path), current_file_absolute_path)
 
     def test_list_s3_file(self):
+        """
+        The function will check that the listing of S3 file behaves expectedly.
+        :return:
+        """
+
         s3_api_response = {
             Constants.S3_CONTENTS: [
                 {

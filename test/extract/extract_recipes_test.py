@@ -6,6 +6,9 @@ from extract.extract_recipes_from_local import ExtractRecipesFromLocal
 
 
 class ExtractRecipesTest(unittest.TestCase):
+    """
+    The class will be responsible for testing ExtractRecipes script.
+    """
 
     @classmethod
     def setUpClass(cls):
@@ -17,6 +20,10 @@ class ExtractRecipesTest(unittest.TestCase):
         cls.spark = SparkSessionBuilder(cls.app_config_path).build()
 
     def test_local_extractor_valid_path(self):
+        """
+        The test will check if the local_extractor_valid_path is able to get the file path. If not then test will fail
+        otherwise it'll pass.
+        """
 
         local_extractor = ExtractRecipesFromLocal(self.spark, self.schema_file_path)
         files = local_extractor.get_files()

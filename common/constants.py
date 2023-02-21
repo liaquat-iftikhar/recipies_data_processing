@@ -1,4 +1,7 @@
 class Constants:
+    """
+    Class will be responsible for literals that are used throughout the code e.g. column names, configuration keys etc.
+    """
 
     SPARK_CONFIG = "spark_config"
     SOURCE_CONFIG = "source_config"

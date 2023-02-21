@@ -10,6 +10,9 @@ from validation.recipe_data_validation import RecipeDataValidation
 
 
 class RecipeDataValidationTest(unittest.TestCase):
+    """
+    The class is responsible for testing RecipeDataValidation script.
+    """
 
     @classmethod
     def setUpClass(cls):
@@ -19,6 +22,10 @@ class RecipeDataValidationTest(unittest.TestCase):
         cls.spark = SparkSessionBuilder(cls.app_config_path).build()
 
     def test_validate_iso_duration_column_all_valid(self):
+        """
+        This class is responsible for testing validate_iso_duration_column in case of all the durations specified
+        are valid.
+        """
 
         input_data = ["PT01H", "PT11H", "PT190M", "PT01M", "PT0H"]
 
@@ -33,6 +40,10 @@ class RecipeDataValidationTest(unittest.TestCase):
         self.assertEqual(valid_recipes.count(), 5)
 
     def test_validate_iso_duration_column_some_valid(self):
+        """
+        This class is responsible for testing validate_iso_duration_column in case some durations are valid and others
+        not.
+        """
 
         input_data = ["PT01H", "PT11H", "PT190M", "MS10", "T0H"]
 
@@ -47,6 +58,10 @@ class RecipeDataValidationTest(unittest.TestCase):
         self.assertEqual(valid_recipes.count(), 3)
 
     def test_validate_iso_duration_column_some_empty(self):
+        """
+        This class is responsible for testing validate_iso_duration_column in case some durations are empty and others
+        not.
+        """
 
         input_data = ["PT01H", "PT11H", "", "", ""]
 
@@ -61,6 +76,10 @@ class RecipeDataValidationTest(unittest.TestCase):
         self.assertEqual(valid_recipes.count(), 2)
 
     def test_validate_iso_duration_column_some_null(self):
+        """
+        This class is responsible for testing validate_iso_duration_column in case some durations are having null values
+        , some have invalid values and some have valid values.
+        """
 
         input_data = [None, "PT11H", None, "MS10", "T0H"]
 

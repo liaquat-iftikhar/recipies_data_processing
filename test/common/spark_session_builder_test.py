@@ -5,6 +5,9 @@ from common.spark_session_builder import SparkSessionBuilder
 
 
 class SparkSessionBuilderTest(unittest.TestCase):
+    """
+    The class will be responsible for testing SparkSessionBuilder class.
+    """
 
     @classmethod
     def setUpClass(cls):
@@ -13,6 +16,11 @@ class SparkSessionBuilderTest(unittest.TestCase):
         cls.app_config_path = os.path.join(test_dir, "config\\application_conf.ini")
 
     def test_spark_session_creation_and_config(self):
+        """
+        It'll try to create a spark session and apply user specified configuration to spark. In case of failure the test
+        will fail and in case of success it'll first stop the session and then mark the test as done.
+        :return:
+        """
 
         try:
 

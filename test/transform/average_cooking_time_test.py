@@ -11,6 +11,9 @@ from transform.average_cooking_time import AverageCookingTime
 
 
 class AverageCookingTimeTest(unittest.TestCase):
+    """
+    This class will be responsible for testing AverageCookingTime script.
+    """
 
     @classmethod
     def setUpClass(cls):
@@ -21,6 +24,10 @@ class AverageCookingTimeTest(unittest.TestCase):
         cls.spark = SparkSessionBuilder(cls.app_config_path).build()
 
     def test_recipes_with_hard_difficulty_level(self):
+        """
+        This test is to check if the class can determine recipes with hard difficulty level.
+        """
+
         schema = StructType([
             StructField(Constants.COLUM_COOK_TIME, StringType(), True),
             StructField(Constants.COLUM_PREP_TIME, StringType(), True),
@@ -40,6 +47,10 @@ class AverageCookingTimeTest(unittest.TestCase):
         self.assertEqual(filtered_recipes, 1)
 
     def test_recipes_with_medium_difficulty_level(self):
+        """
+        This test is to check if the class can determine recipes with medium difficulty level.
+        """
+
         schema = StructType([
             StructField(Constants.COLUM_COOK_TIME, StringType(), True),
             StructField(Constants.COLUM_PREP_TIME, StringType(), True),
@@ -59,6 +70,10 @@ class AverageCookingTimeTest(unittest.TestCase):
         self.assertEqual(filtered_recipes, 3)
 
     def test_recipes_with_easy_difficulty_level(self):
+        """
+        This test is to check if the class can determine recipes with easy difficulty level.
+        """
+
         schema = StructType([
             StructField(Constants.COLUM_COOK_TIME, StringType(), True),
             StructField(Constants.COLUM_PREP_TIME, StringType(), True),

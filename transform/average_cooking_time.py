@@ -1,5 +1,6 @@
 import logging
 
+from pyspark.sql import DataFrame
 from pyspark.sql.functions import col, when, lit
 
 from common.constants import Constants
@@ -8,12 +9,20 @@ from common.recipes_udf import RecipesUDF
 
 
 class AverageCookingTime:
+    """
+    The class will be responsible for determining the total average cooking time of recipes and their respective
+    difficulty level.
+    """
 
-    def __init__(self, recipes):
+    def __init__(self, recipes: DataFrame):
         self.__recipes = recipes
         self.__transformed_recipes = recipes
 
-    def __parse_iso_durations(self):
+    def __parse_iso_durations(self) -> None:
+        """
+        A utility function that'll parse the ISO duration columns and replace it with respective number of minutes.
+        """
+
         logging.debug("Parsing the ISO duration columns and replacing it with number of minutes.")
 
         self.__transformed_recipes = self.__transformed_recipes.withColumn(
@@ -26,7 +35,11 @@ class AverageCookingTime:
 
         logging.debug("ISO duration parsed successfully.")
 
-    def __calculate_total_cooking_time(self):
+    def __calculate_total_cooking_time(self) -> None:
+        f"""
+        A utility function to add a new column {Constants.COLUM_TOTAL_COOKING_TIME} to transformed recipes dataframe.
+        """
+
         logging.debug("Calculating the total cooking time of the recipes in minutes.")
 
         self.__transformed_recipes = self.__transformed_recipes.withColumn(
@@ -36,7 +49,12 @@ class AverageCookingTime:
 
         logging.debug("Total cooking time calculation completed successfully.")
 
-    def __find_difficulty_level(self):
+    def __find_difficulty_level(self) -> None:
+        f"""
+        A utility function for finding the difficulty level of the recipes based on total cooking time. It's going to
+        add a new column {Constants.COLUM_DIFFICULTY} in the transformed recipes dataframe.
+        """
+
         logging.debug("Finding the difficulty level of the recipes based on total cooking time.")
 
         self.__transformed_recipes = self.__transformed_recipes.withColumn(
@@ -54,7 +72,15 @@ class AverageCookingTime:
 
         logging.debug("Difficulty level of the recipes determined successfully.")
 
-    def calculate(self):
+    def calculate(self) -> DataFrame:
+        f"""
+        Function visible to the outside class for determining the total average cooking time of recipes and their
+        respective difficulty level.
+        
+        :return: Dataframe containing {Constants.COLUM_DIFFICULTY} and {Constants.COLUM_AVG_TOTAL_COOKING_TIME} columns.
+        
+        :raise: AverageCookingTimeCalculationException if anything goes wrong while performing the calculation.
+        """
         try:
 
             self.__parse_iso_durations()

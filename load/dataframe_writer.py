@@ -1,13 +1,17 @@
 import logging
 
-from common.constants import Constants
+from pyspark.sql import DataFrame
+
 from common.recipe_exception import RecipesWriterException
 from common.utils import Utils
 
 
 class DataFrameWriter:
+    """
+    The class will be responsible for writing dataframe to provided destination.
+    """
 
-    def __init__(self, data, path, file_format, mode):
+    def __init__(self, data: DataFrame, path: str, file_format: str, mode: str):
 
         self.__data = data
         self.__path = path
@@ -18,15 +22,12 @@ class DataFrameWriter:
             f"Data will be loaded to '{self.__path}' in '{self.__file_format}' format using '{self.__mode}' mode."
         )
 
-    def __absolute_file_path(self):
+    def write(self) -> None:
+        """
+        The function will be responsible for writing data to specified location.
 
-        destination_path = self.__path
-        if not self.__path.startswith(Constants.S3):
-            destination_path = Utils.get_absolute_path(destination_path)
-
-        return destination_path
-
-    def write(self):
+        :raise: RecipesWriterException if anything goes wrong in case of writing data to the destination.
+        """
 
         try:
 
@@ -39,4 +40,4 @@ class DataFrameWriter:
 
         except Exception as e:
 
-            raise RecipesWriterException(self.__absolute_file_path(), e)
+            raise RecipesWriterException(Utils.get_absolute_path(self.__path), e)

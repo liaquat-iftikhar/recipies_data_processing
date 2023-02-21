@@ -1,4 +1,5 @@
 import os
+from typing import Iterator
 
 import boto3
 from isoduration import parse_duration
@@ -10,39 +11,59 @@ from common.recipe_exception import ISODurationParserException
 
 
 class Utils:
+    """
+    A class that will be exposing generic functionalities to other classes.
+    """
 
+    # Entry point to S3 functionalities.
     s3_client = boto3.client('s3')
 
     @staticmethod
-    def iso_duration_to_minutes(duration):
+    def iso_duration_to_minutes(duration: str) -> int:
+        """
+        The utility function for converting iso duration to minutes.
+
+        :param duration: A string representing iso duration.
+
+        :return: Total number of minutes in the specified ISO duration.
+
+        :raise:  ISODurationParserException if it fails to parse the given input.
+        """
 
         try:
 
             duration = parse_duration(duration)
 
+            # Converting years to their respective minutes
             total_minutes = (float(duration.date.years)
                              * Constants.DAYS_IN_YEAR
                              * Constants.HOURS_IN_DAY
                              * Constants.MINUTES_IN_HOUR)
 
+            # Converting months to their respective minutes and add it to the previous calculation.
             total_minutes += (float(duration.date.months)
                               * (Constants.DAYS_IN_YEAR / Constants.MONTHS_IN_YEAR)
                               * Constants.HOURS_IN_DAY
                               * Constants.MINUTES_IN_HOUR)
 
+            # Converting weeks to their respective minutes and add it to the previous calculation.
             total_minutes += (float(duration.date.weeks)
                               * Constants.DAYS_IN_WEEK
                               * Constants.HOURS_IN_DAY
                               * Constants.MINUTES_IN_HOUR)
 
+            # Converting days to their respective minutes and add it to the previous calculation.
             total_minutes += (float(duration.date.days)
                               * Constants.HOURS_IN_DAY
                               * Constants.MINUTES_IN_HOUR)
 
+            # Converting hours to their respective minutes and add it to the previous calculation.
             total_minutes += float(duration.time.hours) * Constants.MINUTES_IN_HOUR
 
+            # Adding minutes to the previous calculation.
             total_minutes += float(duration.time.minutes)
 
+            # Converting seconds to their respective minutes and add it to the previous calculation.
             total_minutes += (float(duration.time.seconds) / Constants.SECONDS_IN_MINUTES)
 
             return round(total_minutes)
@@ -59,12 +80,35 @@ class Utils:
             raise ISODurationParserException(duration, error)
 
     @staticmethod
-    def get_absolute_path(path):
+    def get_absolute_path(path: str) -> str:
+        """
+        A utility function to determine the absolute path of given path.
+        NOTE: The function expects only valid paths. The invalid checks needs to handled beforehand.
 
-        return os.path.abspath(path) if not os.path.isabs(path) else path
+        :param path: The path whose absolute path is required.
+
+        :return: Absolute path of given input.
+        """
+        if not path.startswith(Constants.S3):
+            # In case of non-S3 path, If the path is relative then convert it to absolute path otherwise just returns
+            # the path provided in the input.
+            return os.path.abspath(path) if not os.path.isabs(path) else path
+        else:
+            path
+
+
+
 
     @staticmethod
-    def list_s3_file(bucket_name, prefix):
+    def list_s3_file(bucket_name: str, prefix: str) -> Iterator[str]:
+        """
+        A utility function to list S3 files in specified bucket.
+
+        :param bucket_name: The name of the bucket to check.
+        :param prefix: The prefix after which the files need to be checked.
+
+        :return: An iterator of s3 files path.
+        """
 
         response = Utils.s3_client.list_objects(Bucket=bucket_name, Prefix=prefix)
         for content in response.get(Constants.S3_CONTENTS, []):
