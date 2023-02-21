@@ -37,10 +37,12 @@ Based on the description of task found 47 valid records which will get processed
 defined as the record having valid value of cookTime and prepTime. Also, the ingredients of the recipe contains beef.
 
 # Assumptions
+## In Application Design
 
 Based on the data analysis following are my assumptions:
 1. Records are not required for the analysis where cookTime and prepTime is null or empty.
-2. cookTime and prepTime duration is not greater than 24 hour.
-3. Considering dishes having leftover beef dishes (e.g. Beef Brisket Leftovers) as there ingredients to be a beef dish.
-4. Considering dishes having ingredient made of beef (e.g. Beef Broth, Beef Bouillon Cubes) to be a beef dish.
-5. Considering dishes that can be prepared by any type of meat including beef to ba a beef dish.
+2. Considering dishes having leftover beef dishes (e.g. Beef Brisket Leftovers) as there ingredients to be a beef dish.
+3. Considering dishes having ingredient made of beef (e.g. Beef Broth, Beef Bouillon Cubes) to be a beef dish.
+4. Considering dishes that can be prepared by any type of meat including beef to ba a beef dish.
+
+# Algorithm
