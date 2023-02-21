@@ -5,6 +5,9 @@ from recipe_pipeline import RecipePipeline
 
 
 class Main:
+    """
+    The entry point of the process.
+    """
 
     @staticmethod
     def main():
