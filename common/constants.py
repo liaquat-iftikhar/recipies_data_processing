@@ -46,3 +46,24 @@ class Constants:
     LEVEL_EASY = "easy"
     LEVEL_MEDIUM = "medium"
     LEVEL_HARD = "hard"
+
+    ARGUMENTS_PROG = "prog"
+    ARGUMENTS_DESCRIPTION = "Process Recipes data."
+    ARGUMENTS_APPLICATION_CONFIG = "--application-config"
+    ARGUMENTS_APPLICATION_CONFIG_HELP = "Application configuration for the job"
+    ARGUMENTS_APPLICATION_CONFIG_REQUIRED = False
+    ARGUMENTS_LOGGING_CONFIG = "--logging-config"
+    ARGUMENTS_LOGGING_CONFIG_HELP = "Applications' log configuration for the job"
+    ARGUMENTS_LOGGING_CONFIG_REQUIRED = False
+    ARGUMENTS_SCHEMA_CONFIG = "--schema-config"
+    ARGUMENTS_SCHEMA_CONFIG_HELP = "Schema of the data residing in the source."
+    ARGUMENTS_SCHEMA_CONFIG_REQUIRED = False
+
+    APP_CONF_PATH = "app_conf_path"
+    LOG_CONF_PATH = "log_conf_path"
+    SCHEMA_PATH = "schema_path"
+
+    CONFIG = "config"
+    APPLICATION_CONF_INI = "application_conf.ini"
+    LOGGING_CONFIG = "logging.config"
+    SCHEMA_JSON = "schema.json"

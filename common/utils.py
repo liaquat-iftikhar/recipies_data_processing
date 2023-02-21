@@ -1,4 +1,5 @@
 import os
+import argparse
 from typing import Iterator
 
 import boto3
@@ -7,7 +8,7 @@ from isoduration.parser.exceptions import NoTime, DurationParsingException, Empt
     OutOfDesignators, UnknownToken, UnparseableValue
 
 from common.constants import Constants
-from common.recipe_exception import ISODurationParserException
+from common.recipe_exception import ISODurationParserException, ArgumentParserException
 
 
 class Utils:
@@ -96,9 +97,6 @@ class Utils:
         else:
             path
 
-
-
-
     @staticmethod
     def list_s3_file(bucket_name: str, prefix: str) -> Iterator[str]:
         """
@@ -113,3 +111,84 @@ class Utils:
         response = Utils.s3_client.list_objects(Bucket=bucket_name, Prefix=prefix)
         for content in response.get(Constants.S3_CONTENTS, []):
             yield content.get(Constants.S3_KEY)
+
+    @staticmethod
+    def get_command_line_arguments() -> dict():
+        """
+        Get the command line arguments and parse it.
+
+        :return: The dict containing command line arguments.
+        """
+
+        try:
+
+            _parse = argparse.ArgumentParser(
+                prog=Constants.ARGUMENTS_PROG, description=Constants.ARGUMENTS_DESCRIPTION)
+
+            _parse.add_argument(
+                Constants.ARGUMENTS_APPLICATION_CONFIG,
+                help=Constants.ARGUMENTS_APPLICATION_CONFIG_HELP,
+                required=Constants.ARGUMENTS_APPLICATION_CONFIG_REQUIRED
+            )
+
+            _parse.add_argument(
+                Constants.ARGUMENTS_LOGGING_CONFIG,
+                help=Constants.ARGUMENTS_LOGGING_CONFIG_HELP,
+                required=Constants.ARGUMENTS_LOGGING_CONFIG_REQUIRED
+            )
+
+            _parse.add_argument(
+                Constants.ARGUMENTS_SCHEMA_CONFIG,
+                help=Constants.ARGUMENTS_SCHEMA_CONFIG_HELP,
+                required=Constants.ARGUMENTS_SCHEMA_CONFIG_REQUIRED
+            )
+
+            return _parse.parse_args()
+
+        except Exception as error:
+
+            raise ArgumentParserException(error)
+
+    @staticmethod
+    def get_default_configuration_paths() -> dict():
+        """
+        Extract the default configuration path.
+
+        :return: the dict from the default configuration path.
+        """
+        config_folder_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), Constants.CONFIG)
+        app_conf_path = os.path.join(config_folder_path, Constants.APPLICATION_CONF_INI)
+        log_conf_path = os.path.join(config_folder_path, Constants.LOGGING_CONFIG)
+        schema_path = os.path.join(config_folder_path, Constants.SCHEMA_JSON)
+
+        return {
+            Constants.APP_CONF_PATH: app_conf_path,
+            Constants.LOG_CONF_PATH: log_conf_path,
+            Constants.SCHEMA_PATH: schema_path
+        }
+
+    @staticmethod
+    def get_configuration_paths(arguments: dict) -> dict():
+        """
+        Get the application configuration path.
+
+        :param arguments: The dict of command line arguments.
+
+        :return: The dict of final configurations.
+        """
+
+        configuration_paths = Utils.get_default_configuration_paths()
+
+        if arguments.application_config:
+            configuration_paths[Constants.APP_CONF_PATH] = arguments.application_config
+
+        if arguments.logging_config:
+            configuration_paths[Constants.LOG_CONF_PATH] = arguments.logging_config
+
+        if arguments.schema_config:
+            configuration_paths.update[Constants.SCHEMA_PATH] = arguments.schema_config
+
+        return configuration_paths
+
+
+

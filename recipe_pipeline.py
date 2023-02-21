@@ -11,10 +11,10 @@ from validation.recipe_data_validation import RecipeDataValidation
 
 class RecipePipeline:
 
-    def __init__(self):
-        self._app_conf_path = "config/application_conf.ini"
-        self._log_conf_path = "config/logging.config"
-        self._recipe_schema = "config/schema.json"
+    def __init__(self, app_conf_path, log_conf_path, schema_path):
+        self._app_conf_path = app_conf_path
+        self._log_conf_path = log_conf_path
+        self._recipe_schema = schema_path
         self.__spark_session = SparkSessionBuilder(self._app_conf_path).build()
 
         logging.config.fileConfig(fname=self._log_conf_path, disable_existing_loggers=True)

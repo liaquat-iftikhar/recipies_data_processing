@@ -66,3 +66,10 @@ class AverageCookingTimeCalculationException(RecipeException):
     def __init__(self, exception: Exception):
         message = f"Error occurred while calculating the average cooking time and it's difficulty."
         super().__init__(message, exception)
+
+
+class ArgumentParserException(RecipeException):
+
+    def __init__(self, exception: Exception):
+        message = f"Error occurred while parsing command line arguments."
+        super().__init__(message, exception)
